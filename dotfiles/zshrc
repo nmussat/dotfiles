@@ -74,6 +74,9 @@ plugins=(git virtualenv vi-mode)
 
 source $ZSH/oh-my-zsh.sh
 
+# Restore transpose-chars in vi insert mode (not bound by default in viins keymap)
+bindkey -M viins '^T' transpose-chars
+
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
