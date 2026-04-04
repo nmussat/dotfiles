@@ -52,6 +52,7 @@ return {
 				nvim_lsp["html"].setup({
 					on_attach = on_attach,
 					capabilities = capabilities,
+					filetypes = { "html", "gotmpl" },
 				})
 			end,
 			["jsonls"] = function()
@@ -64,6 +65,16 @@ return {
 				nvim_lsp["eslint"].setup({
 					on_attach = on_attach,
 					capabilities = capabilities,
+					filetypes = {
+						"javascript",
+						"javascriptreact",
+						"javascript.jsx",
+						"typescript",
+						"typescriptreact",
+						"typescript.tsx",
+						"html",
+						"gotmpl",
+					},
 				})
 			end,
 			["jedi_language_server"] = function()
