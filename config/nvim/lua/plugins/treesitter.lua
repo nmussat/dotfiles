@@ -1,90 +1,61 @@
+local languages = {
+	"bash",
+	"c",
+	"css",
+	"diff",
+	"dockerfile",
+	"git_rebase",
+	"gitcommit",
+	"gitignore",
+	"go",
+	"gotmpl",
+	"html",
+	"javascript",
+	"json",
+	"lua",
+	"markdown",
+	"markdown_inline",
+	"python",
+	"tsx",
+	"typescript",
+	"vim",
+	"yaml",
+}
+
 return {
 	"nvim-treesitter/nvim-treesitter",
-	lazy = false,
+	branch = "main",
 	build = ":TSUpdate",
 	config = function()
-		local treesitter = require("nvim-treesitter")
+		-- replicate `ensure_installed`, runs asynchronously, skips existing languages
+		require("nvim-treesitter").install(languages)
 
 		vim.api.nvim_create_autocmd("FileType", {
-			pattern = { "gotmpl" },
-			callback = function()
-				vim.treesitter.start()
+			group = vim.api.nvim_create_augroup("treesitter.setup", {}),
+			callback = function(args)
+				local buf = args.buf
+				local filetype = args.match
+
+				-- you need some mechanism to avoid running on buffers that do not
+				-- correspond to a language (like oil.nvim buffers), this implementation
+				-- checks if a parser exists for the current language
+				local language = vim.treesitter.language.get_lang(filetype) or filetype
+				if not vim.treesitter.language.add(language) then
+					return
+				end
+
+				-- replicate `fold = { enable = true }`
+				vim.wo.foldmethod = "expr"
+				vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+
+				-- replicate `highlight = { enable = true }`
+				vim.treesitter.start(buf, language)
+
+				-- replicate `indent = { enable = true }`
+				vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+
+				-- `incremental_selection = { enable = true }` covered by 0.12.0
 			end,
 		})
-
-		treesitter.install({
-			"bash",
-			"c",
-			"css",
-			"dockerfile",
-			"gitignore",
-			"go",
-			"gotmpl",
-			"html",
-			"javascript",
-			"json",
-			"lua",
-			"markdown",
-			"markdown_inline",
-			"python",
-			"tsx",
-			"typescript",
-			"vim",
-			"yaml",
-		})
-
-		-- treesitter.setup({
-		-- 	highlight = {
-		-- 		enable = true,
-		-- 		additional_vim_regex_highlighting = false,
-		-- 	},
-		-- 	indent = { enable = true },
-		-- 	autotag = {
-		-- 		enable = true,
-		-- 	},
-		-- 	ensure_installed = {
-		-- 		"bash",
-		-- 		"c",
-		-- 		"css",
-		-- 		"dockerfile",
-		-- 		"gitignore",
-		-- 		"go",
-		-- 		"gotmpl",
-		-- 		"html",
-		-- 		"javascript",
-		-- 		"json",
-		-- 		"lua",
-		-- 		"markdown",
-		-- 		"markdown_inline",
-		-- 		"python",
-		-- 		"tsx",
-		-- 		"typescript",
-		-- 		"vim",
-		-- 		"yaml",
-		-- 	},
-		-- 	incremental_selection = {
-		-- 		enable = true,
-		-- 		keymaps = {
-		-- 			init_selection = "<C-space>",
-		-- 			node_incremental = "<C-space>",
-		-- 			scope_incremental = false,
-		-- 			node_decremental = "<bs>",
-		-- 		},
-		-- 	},
-		-- 	rainbow = {
-		-- 		enable = true,
-		-- 		disable = { "html" },
-		-- 		extended_mode = false,
-		-- 		max_file_lines = nil,
-		-- 	},
-		-- 	context_commentstring = {
-		-- 		enable = true,
-		-- 		enable_autocmd = false,
-		-- 	},
-		-- })
 	end,
-	-- dependencies = {
-	-- 	"windwp/nvim-ts-autotag",
-	-- },
-	-- event = { "BufReadPre", "BufNewFile" },
 }
