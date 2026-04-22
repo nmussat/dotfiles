@@ -1,2 +1,10 @@
 [user]
 	email = nicolas@prosehair.com
+	signingkey = 7E384DC223288B6D
+[gpg]
+	program = gpg
+    format = openpgp
+[commit]
+	gpgsign = true
+[tag]
+    gpgsign = true

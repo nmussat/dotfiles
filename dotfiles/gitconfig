@@ -1,10 +1,9 @@
 [core]
 	excludesfile = ~/.gitignore
-	attributesfile = /Users/nicolasm/.gitattributes
+	attributesfile = ~/.gitattributes
 [user]
 	name = Nicolas Mussat
 	email = nicolas@diffuzed.com
-	signingkey = 7E384DC223288B6D
 [push]
 	default = tracking
 [merge]
@@ -18,21 +17,15 @@
 	change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --env-filter \"if [[ \\\"$`echo $VAR`\\\" = '$OLD' ]]; then export $VAR='$NEW'; fi\" $@; }; f "
 	purr = !git pull --rebase --stat --autostash
 	merged-branches = "!currentBranch=$(git status --porcelain -b | awk  -F '[. ]' 'NR == 1 {print $2}') && git for-each-ref refs/heads/ '--format=%(refname:short)' | while read branch; do mergeBase=$(git merge-base $currentBranch $branch) && [[ $(git cherry $currentBranch $(git commit-tree $(git rev-parse $branch\\^{tree}) -p $mergeBase -m _)) == '-'* ]] && echo $branch; done"
-# [diff "json"]
-# 	textconv = python -mjson.tool
 [init]
 	defaultBranch = main
-[commit]
-	gpgsign = true
 [log]
 	mailmap = true
-[gpg]
-	program = gpg
 [pull]
 	rebase = true
 
-[includeIf "hasconfig:remote.*.url:https://gitlab.prose.com/**"]
-    path = ~/.gitconfig-prose-gitlab
-
 [includeIf "hasconfig:remote.*.url:git@gitlab.prose.com:*/**"]
     path = ~/.gitconfig-prose-gitlab
+
+[includeIf "hasconfig:remote.*.url:git@github.com:monolithiclab/**"]
+    path = ~/.gitconfig-monolithiclab
