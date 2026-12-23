@@ -90,23 +90,30 @@ bindkey -M viins '^T' transpose-chars
 # if [[ -n $SSH_CONNECTION ]]; then
 #   export EDITOR='vim'
 # else
-#   export EDITOR='mvim'
+#   export EDITOR='nvim'
 # fi
 
 # Compilation flags
-# export ARCHFLAGS="-arch x86_64"
+# export ARCHFLAGS="-arch $(uname -m)"
 
-# Set personal aliases, overriding those provided by oh-my-zsh libs,
-# plugins, and themes. Aliases can be placed here, though oh-my-zsh
-# users are encouraged to define aliases within the ZSH_CUSTOM folder.
+# Set personal aliases, overriding those provided by Oh My Zsh libs,
+# plugins, and themes. Aliases can be placed here, though Oh My Zsh
+# users are encouraged to define aliases within a top-level file in
+# the $ZSH_CUSTOM folder, with .zsh extension. Examples:
+# - $ZSH_CUSTOM/aliases.zsh
+# - $ZSH_CUSTOM/macos.zsh
 # For a full list of active aliases, run `alias`.
 #
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+export HISTSIZE=1000000
+export SAVEHIST=1000000
 setopt APPEND_HISTORY        # append to history file (Default)
 setopt EXTENDED_HISTORY      # Write the history file in the ':start:elapsed;command' format.
+setopt HIST_FIND_NO_DUPS
+setopt HIST_REDUCE_BLANKS
 setopt HIST_IGNORE_ALL_DUPS  # Delete an old recorded event if a new event is a duplicate.
 setopt HIST_IGNORE_DUPS      # Do not record an event that was just recorded again.
 setopt HIST_IGNORE_SPACE     # Do not record an event starting with a space.
@@ -149,14 +156,14 @@ BREW_PREFIX=$(brew --prefix)
 source "$BREW_PREFIX/share/google-cloud-sdk/path.zsh.inc"
 source "$BREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc"
 
-export ANTHROPIC_VERTEX_PROJECT_ID=prose-coding-agents
-export CLAUDE_CODE_USE_VERTEX=1
-export CLOUD_ML_REGION=us-east5
-export GOOGLE_CLOUD_LOCATION=global  # us-east5
-export GOOGLE_CLOUD_PROJECT=prose-coding-agents
-export GOOGLE_GENAI_USE_VERTEXAI=true
-export VERTEXAI_LOCATION=us-east5
-export VERTEXAI_PROJECT=prose-coding-agents
+# export ANTHROPIC_VERTEX_PROJECT_ID=prose-coding-agents
+# export CLAUDE_CODE_USE_VERTEX=1
+# export CLOUD_ML_REGION=us-east5
+# export GOOGLE_CLOUD_LOCATION=global  # us-east5
+# export GOOGLE_CLOUD_PROJECT=prose-coding-agents
+# export GOOGLE_GENAI_USE_VERTEXAI=true
+# export VERTEXAI_LOCATION=us-east5
+# export VERTEXAI_PROJECT=prose-coding-agents
 
 [[ -f ~/.zsh_secrets ]] && source ~/.zsh_secrets
 
@@ -165,3 +172,7 @@ fpath=(/Users/nicolasm/.docker/completions $fpath)
 # End of Docker CLI completions
 
 autoload -Uz compinit && compinit
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/nicolasm/.local/bin:$PATH"
