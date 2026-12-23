@@ -1,0 +1,8 @@
+{
+  "overrides": [
+    {
+      "files": ["*.md", "*.markdown"],
+      "options": { "printWidth": 150, "proseWrap": "always" }
+    }
+  ]
+}
