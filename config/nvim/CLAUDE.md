@@ -34,7 +34,7 @@ Plugins are organized into these files under `lua/plugins/`:
 ## Key Conventions
 
 - **Adding a plugin**: Create a new file in `lua/plugins/` returning a lazy.nvim spec table, or add to an existing file if closely related.
-- **LSP servers**: Installed via Mason (`mason-tool-installer` ensure list in `mason.lua`), configured in `lspconfig.lua`.
+- **LSP servers**: Installed via Mason (ensure lists in `mason.lua`); mason-lspconfig v2 enables every installed server. Per-server overrides use `vim.lsp.config()` in `lspconfig.lua` (handler tables and `on_attach` there are ignored by v2).
 - **Formatting**: Add new formatters to the `formatters_by_ft` table in `formatter.lua`.
 - **Keymaps**: Global bindings go in `lua/mapping.lua`; buffer-local LSP bindings go in the `LspAttach` handler there.
 - `lazy-lock.json` tracks exact plugin commits — commit this file when intentionally updating plugins.

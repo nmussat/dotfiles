@@ -3,6 +3,8 @@ return {
 	event = { "BufReadPre", "BufNewFile" },
 	config = function()
 		local conform = require("conform")
+		-- prettier on large Markdown takes over 1s under load
+		local format_opts = { lsp_format = "fallback", timeout_ms = 5000 }
 
 		conform.setup({
 			formatters_by_ft = {
@@ -18,19 +20,11 @@ return {
 				lua = { "stylua" },
 				python = { "ruff" },
 			},
-			format_on_save = {
-				lsp_fallback = true,
-				async = false,
-				timeout_ms = 1000,
-			},
+			format_on_save = format_opts,
 		})
 
 		vim.keymap.set({ "n", "v" }, "<leader>f", function()
-			conform.format({
-				lsp_fallback = true,
-				async = false,
-				timeout_ms = 1000,
-			})
+			conform.format(format_opts)
 		end, { desc = "Format file or range (in visual mode)" })
 	end,
 }
